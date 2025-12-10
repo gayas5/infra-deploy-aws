@@ -52,28 +52,41 @@ Backend EC2 (Ubuntu + Netdata)
 
 ---
 
-## 📂 Folder Structure
+```md
+## 📂 Project Folder Structure
 
-```
 infra-deploy/
 ├── Jenkinsfile
 ├── README.md
 ├── terraform/
-│   ├── main.tf
-│   ├── variables.tf
-│   ├── outputs.tf
-│   ├── providers.tf
-│   ├── security_groups.tf
-│   └── versions.tf
+│   ├── main.tf              # EC2, ALB, ACM resources
+│   ├── variables.tf         # Input variables
+│   ├── outputs.tf           # Public IPs & ALB DNS
+│   ├── providers.tf         # AWS provider configuration
+│   ├── security_groups.tf   # Security group rules
+│   └── versions.tf          # Terraform & provider versions
+│
 ├── ansible/
-│   ├── frontend.yml
-│   ├── backend.yml
+│   ├── frontend.yml         # Nginx installation & config
+│   ├── backend.yml          # Netdata installation
 │   └── roles/
 │       ├── nginx/
+│       │   ├── tasks/
+│       │   │   └── main.yml
+│       │   ├── handlers/
+│       │   │   └── main.yml
+│       │   └── templates/
+│       │       └── nginx.conf.j2
+│       │
 │       └── netdata/
+│           ├── tasks/
+│           │   └── main.yml
+│           └── handlers/
+│               └── main.yml
+│
 └── .gitignore
-```
 
+```
 ---
 
 ## ⚙️ Tools & Versions
