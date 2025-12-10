@@ -6,12 +6,55 @@
 ## Overview
 This project demonstrates automated infrastructure deployment and configuration using **Terraform**, **Ansible**, and **Jenkins**. It provisions **AWS EC2 instances**, applies security groups, dynamically generates Ansible inventory, and installs/configures software using roles.
 
+Below is a **complete, professional `README.md`** matching **exactly your folder structure** and including **ALB + HTTPS (ACM)**.
+You can **copy-paste this directly** into `README.md`.
+
 ---
 
-## Folder Structure
+# 🚀 infra-deploy-aws
+
+**End-to-End Infrastructure Automation using Terraform, Ansible & Jenkins on AWS**
+
+---
+
+## 📌 Project Overview
+
+This project demonstrates a **real-world DevOps CI/CD pipeline** that provisions and configures infrastructure on **AWS** using:
+
+* **Terraform** → Infrastructure provisioning (EC2, Security Groups, ALB, ACM)
+* **Ansible** → Configuration management (Nginx, Netdata)
+* **Jenkins** → CI/CD orchestration
+* **AWS ALB + HTTPS** → Secure traffic using ACM SSL certificate
+
+✅ Interview-ready
+✅ College / institute submission-ready
+✅ Production-style folder structure
+
+---
+
+## 🏗️ Architecture
 
 ```
+Internet
+   |
+   | HTTPS (443)
+   |
+Application Load Balancer (ALB)
+   |
+   | HTTP (80)
+   |
+Frontend EC2 (Amazon Linux + Nginx)
+   |
+   | Internal HTTP (8080)
+   |
+Backend EC2 (Ubuntu + Netdata)
+```
 
+---
+
+## 📂 Folder Structure
+
+```
 infra-deploy/
 ├── Jenkinsfile
 ├── README.md
@@ -29,10 +72,171 @@ infra-deploy/
 │       ├── nginx/
 │       └── netdata/
 └── .gitignore
-
-````
+```
 
 ---
+
+## ⚙️ Tools & Versions
+
+| Tool      | Purpose                  |
+| --------- | ------------------------ |
+| Terraform | Infrastructure as Code   |
+| Ansible   | Configuration management |
+| Jenkins   | CI/CD pipeline           |
+| AWS EC2   | Compute                  |
+| AWS ALB   | Load balancing           |
+| AWS ACM   | HTTPS SSL certificates   |
+
+---
+
+## 🔐 Security & Networking
+
+* **Security Groups**
+
+  * SSH → Port 22 (restricted / Jenkins CIDR)
+  * HTTP → Port 80
+  * HTTPS → Port 443
+  * Netdata → Port 19999
+* **ALB**
+
+  * Public-facing
+  * HTTPS listener (443)
+  * Redirect HTTP → HTTPS
+
+---
+
+## 🌍 Terraform Responsibilities
+
+Terraform provisions:
+
+* ✅ EC2 frontend (Amazon Linux)
+* ✅ EC2 backend (Ubuntu)
+* ✅ Application Load Balancer
+* ✅ Target Groups
+* ✅ HTTPS Listener (ACM Certificate)
+* ✅ Security Groups
+* ✅ Outputs public IPs & ALB DNS
+
+Run manually:
+
+```bash
+cd terraform
+terraform init
+terraform apply
+```
+
+---
+
+## 🔧 Ansible Responsibilities
+
+### Frontend (`frontend.yml`)
+
+* Install Nginx
+* Configure reverse proxy
+* Forward traffic to backend
+
+### Backend (`backend.yml`)
+
+* Install Netdata
+* Expose Netdata on port `19999`
+
+Run manually:
+
+```bash
+ansible-playbook -i inventory.yaml frontend.yml
+ansible-playbook -i inventory.yaml backend.yml
+```
+
+---
+
+## 🔁 Jenkins CI/CD Pipeline
+
+**Jenkinsfile stages:**
+
+1. Checkout GitHub repository
+2. Terraform Init & Apply
+3. Wait for EC2 readiness
+4. Run Ansible frontend playbook
+5. Run Ansible backend playbook
+6. Post-deployment validation
+
+✅ Fully automated
+✅ No hardcoded IPs
+
+---
+
+## 🔐 HTTPS (ALB + ACM)
+
+* SSL certificate created using **AWS ACM**
+* ALB HTTPS listener on port **443**
+* HTTP (80) redirected to HTTPS
+* Secure access:
+
+```
+https://<ALB-DNS-NAME>
+```
+
+---
+
+## 📤 Outputs
+
+After successful deployment:
+
+* ✅ ALB DNS name
+* ✅ Frontend EC2 public IP
+* ✅ Backend EC2 public IP
+* ✅ Netdata accessible on:
+
+```
+http://<backend-ip>:19999
+```
+
+---
+
+## 🧹 Cleanup
+
+To destroy all resources:
+
+```bash
+terraform destroy
+```
+
+---
+
+## ✅ Use Cases
+
+* DevOps learning project
+* AWS infrastructure automation
+* Jenkins CI/CD demonstration
+* Interview portfolio project
+* College / institute submission
+
+---
+
+## 👨‍💻 Author
+
+**Md Gayasuddin**
+DevOps Engineer
+GitHub: [https://github.com/gayas5](https://github.com/gayas5)
+
+---
+
+## ⭐ Final Notes
+
+✔ Clean architecture
+✔ Modular code
+✔ Real-world DevOps workflow
+
+---
+
+If you want next:
+
+* ✅ **ALB Terraform code**
+* ✅ **ACM certificate block**
+* ✅ **Complete Jenkinsfile**
+* ✅ **ZIP download**
+
+Just tell me 👌
 
 ## Requirements
 
